@@ -1,0 +1,92 @@
+class elfora
+{
+	
+	
+	private $date_to_convert; 
+	
+	
+
+        public function __construct($date_to_convert) // Default constructor 
+		{
+            $this->date_to_convert= $date_to_convert;
+        }
+	
+	
+	
+public function to_et_setting($format = 'yyyy-MM-dd',     $time = null, $locale = 'am_ET', $calendar = 'ethiopic', $timeZone = 'Africa/Addis_Ababa')  // Setting for Ethiopian date and used when to convert Gc to Ethiopian date
+{
+    
+$time =new \DateTime($this->date_to_convert);  
+    $formatter = new \IntlDateFormatter("{$locale}@calendar={$calendar}", \IntlDateFormatter::FULL, \IntlDateFormatter::FULL, $timeZone, \IntlDateFormatter::TRADITIONAL);
+    $dateArray = [];
+
+    $formatter->setPattern($format);
+
+    return $formatter->format($time);
+}
+
+
+
+public function to_et() //Converts Gregorian (GC) to Ethiopian date
+{
+	$gcc=new elfora($this->date_to_convert);
+$result=$gcc->to_et_setting('YYYY-MM-dd',null,'am_ET');
+return $result;
+}
+
+
+
+public function to_gc()  //Converts Ethiopian date to Gregorian (GC)
+					{
+							date_default_timezone_set('Africa/Addis_Ababa');
+			$fmt = new IntlDateFormatter(
+    'en_US@calendar=ethiopic',
+    IntlDateFormatter::FULL, //date format
+    IntlDateFormatter::NONE, //time format
+    'Africa/Addis_Ababa',
+    IntlDateFormatter::TRADITIONAL,
+"yyyy-MM-dd"
+);
+
+$etdate="{$this->date_to_convert}"." "."AP";
+$result=date('Y-m-d', $fmt->parse($etdate));
+
+
+
+	return $result; 
+
+					
+					}
+
+
+
+}
+
+
+
+
+
+
+$calendar_et=new elfora($_POST["gc_birth_date"]);
+						
+						
+							$new_et_date=$calendar_et->to_et();
+							
+							
+							
+							
+							$calendar_gc=new elfora($_POST["et_birth_date"]);
+						
+						
+							$new_gc_date=$calendar_gc->to_gc();
+
+
+
+
+
+
+
+
+
+
+   
